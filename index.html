@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d1005a' d='M4 4h24v24H4z'/%3E%3C/svg%3E">
+<title>Shyam Awasthi</title>
+<meta name="description" content="Shyam Awasthi: computer science student, independent builder and co-founder of ProtoNest. Projects, research, experience and contact.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* Type scale: 16px base, ratio 1.333. Layout: 12 columns. Colour: neutrals plus one accent, rani pink. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#19151b);--ink:light-dark(#1c161d,#f6f1f5);--soft:light-dark(#665d67,#b4a9b4);--line:light-dark(#ded8de,#3b343d);--field:light-dark(#f3f0f3,#231d25);
+ --pink:light-dark(#d1005a,#ff5c9d);--band:#c80056;
+ --b0:light-dark(#f7f4f7,#cfc6cf);--b1:light-dark(#c9c1ca,#7d727f);--b2:light-dark(#332a35,#4a404d);--shade:light-dark(#e6e0e6,#100d12);
+ --t0:.875rem;--t1:1rem;--t2:1.333rem;--t3:clamp(1.45rem,1.2rem + 1vw,1.777rem);--t4:clamp(1.8rem,1.3rem + 2vw,2.369rem);--t5:clamp(2.2rem,1.4rem + 3.4vw,3.6rem);--t6:clamp(3rem,1.2rem + 6.2vw,6.3rem);
+ --out:cubic-bezier(.2,.8,.2,1);--gap:clamp(16px,2vw,28px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--t1)/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Anybody,"Arial Black",sans-serif;font-stretch:118%;font-weight:750;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:var(--t5)}h3{font-size:var(--t3);line-height:1.15}p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:max(5vw,16px)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+section{padding-block:clamp(72px,10vw,144px)}
+.soft{color:var(--soft)}.lead{font-size:var(--t2);line-height:1.45}
+a{color:inherit}:focus-visible{outline:3px solid var(--pink);outline-offset:4px;border-radius:2px}
+.lnk{display:inline-block;padding-block:10px;font-weight:600;text-decoration:none;background:linear-gradient(var(--pink),var(--pink)) 0 calc(100% - 7px)/100% 2px no-repeat;transition:background-size .45s var(--out),color .2s}
+.lnk:hover{background-size:0 2px;background-position:100% calc(100% - 7px);color:var(--pink)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:600 1rem/1 "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 0 0 var(--pink);transition:transform .25s var(--out),box-shadow .25s var(--out)}
+.btn:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--pink)}.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--pink);transition-duration:.06s}
+.btn.ghost{background:var(--bg);color:var(--ink)}
+.pre{opacity:0;transform:translateY(28px)}.go{transition:opacity .7s var(--out),transform .9s var(--out);transition-delay:calc(var(--i,0)*85ms)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.pre{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<style>
+.skip{position:fixed;left:16px;top:-80px;z-index:30}.skip:focus{top:12px}
+nav{position:fixed;inset:0 0 auto;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);height:60px}
+nav a{text-decoration:none;font-weight:500;line-height:44px;transition:color .2s}nav a:hover,nav a[aria-current]{color:var(--pink)}
+nav .me{margin-right:auto;font-size:1.05rem;white-space:nowrap}
+#bar{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--pink);transform:scaleX(0);transform-origin:0 0}
+@media(max-width:680px){nav .opt{display:none}}
+</style>
+<a class="btn skip" href="#about">Skip to content</a>
+<nav aria-label="Main"><div class="wrap"><a class="me disp" href="#top">Shyam Awasthi</a><a href="#projects">Projects</a><a class="opt" href="#research">Research</a><a class="opt" href="#experience">Experience</a><a class="opt" href="#awards">Awards</a><a href="#contact">Contact</a></div><div id="bar"></div></nav>
+
+<main id="top">
+<style>
+#hero{height:360vh;height:360svh;padding:0;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#gl{position:absolute;left:0;top:60px;background:var(--bg);width:100%;height:calc(100% - 60px)}
+.pane{position:absolute;inset:60px 0 0;display:flex;align-items:center;pointer-events:none}
+.pane>.wrap{width:100%}.pane .grid>div{grid-column:1/7}.pane a,.pane button{pointer-events:auto}
+h1{font-size:var(--t6);font-weight:800;line-height:.92;letter-spacing:-.035em}
+.pane .lead{margin-top:24px;max-width:33ch}.pane .soft{margin-top:12px;max-width:44ch}.acts{display:flex;flex-wrap:wrap;gap:14px 18px;margin-top:28px}
+.steps{position:absolute;bottom:28px;left:0;right:0}.steps ul{display:flex;gap:10px}.steps li{height:4px;width:44px;background:var(--line);overflow:hidden}.steps i{display:block;height:100%;background:var(--pink);transform:scaleX(0);transform-origin:0 0}
+@media(max-width:899px){.pane{align-items:flex-end;padding-bottom:56px}.pane .grid>div{grid-column:1/-1}.pane .lead{margin-top:14px;font-size:1.13rem}.acts{margin-top:18px}.steps{bottom:22px}}
+</style>
+<section id="hero" aria-label="Introduction">
+ <div class="stage">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="pane"><div class="wrap grid"><div>
+   <h1>Shyam Awasthi</h1>
+   <p class="lead">I build software, research markets and run student technology communities.</p>
+   <p class="soft">It started with making games in Class 7.</p>
+   <div class="acts"><a class="btn" href="#projects">See projects</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+  </div></div></div>
+  <div class="pane"><div class="wrap grid"><div>
+   <h2>Then I started reading the markets</h2>
+   <p class="lead">Independent research on India’s banking and IT sectors, from annual reports to valuation models.</p>
+   <div class="acts"><a class="lnk" href="#research">Read the research</a></div>
+  </div></div></div>
+  <div class="pane"><div class="wrap grid"><div>
+   <h2>Now I’m building with AI</h2>
+   <p class="lead">A company research platform, a sentiment classifier, and a university club for people learning the same things.</p>
+   <div class="acts"><a class="lnk" href="#projects">Go to projects</a></div>
+  </div></div></div>
+  <div class="steps" aria-hidden="true"><div class="wrap"><ul><li><i></i></li><li><i></i></li><li><i></i></li></ul></div></div>
+ </div>
+</section>
+
+<style>
+#about .big{grid-column:1/9;font-size:var(--t4);line-height:1.22;font-weight:600;letter-spacing:-.01em;font-stretch:108%;text-wrap:pretty}
+#about .side{grid-column:9/-1;align-self:end;font-size:1.06rem}
+.edu{margin-top:clamp(48px,6vw,88px);row-gap:36px}.edu>div{grid-column:span 4;border-top:3px solid var(--ink);padding-top:16px}.edu h3{font-size:var(--t2)}.edu p{margin-top:8px}
+@media(max-width:899px){#about .big,#about .side,.edu>div{grid-column:1/-1}#about .side{margin-top:24px}}
+</style>
+<section id="about"><div class="wrap">
+ <div class="grid" data-g>
+  <p class="big disp">I’m a computer science undergraduate and independent builder working across software, AI, financial research and student communities.</p>
+  <p class="side soft">I ran GameStreet for over five years. Today I lead the AI and Data Science Club at university and co-lead ProtoNest, a nationwide emerging-technology community. I’ve also written a 37,000-word book on AI, careers and money. I’m from Lucknow, India.</p>
+ </div>
+ <div class="grid edu" data-g>
+  <div><h3>University of Liverpool, Bengaluru</h3><p>BSc (Hons) Computer Science with Software Development</p><p class="soft">2026 to present</p></div>
+  <div><h3>ISC Class XII, City Montessori School</h3><p class="soft">Lucknow, 2026. Physics, Chemistry, Mathematics, English and Physical Education.</p></div>
+  <div><h3>Class X, City Montessori School</h3><p class="soft">Lucknow, 2024</p></div>
+ </div>
+</div></section>
+
+<style>
+#projects{background:var(--field)}
+.proj{align-items:center;row-gap:24px;margin-top:clamp(56px,8vw,112px)}
+.shot{grid-column:1/9;display:block;perspective:1100px}.info{grid-column:9/-1}
+.proj.flip .shot{grid-column:5/-1;order:2}.proj.flip .info{grid-column:1/5}
+.shot span{display:block;overflow:hidden;aspect-ratio:16/10;border:1px solid var(--line);background:var(--b2);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--out),box-shadow .4s var(--out)}
+.shot:hover span{box-shadow:14px 14px 0 var(--pink)}
+.shot img{display:block;width:100%;height:112%;object-fit:cover;object-position:0 0;transform:translateY(var(--y,0));transition:filter .5s}
+@media(hover:hover){.shot img{filter:grayscale(1) contrast(1.05)}.shot:hover img,.shot:focus-visible img{filter:none}}
+.info h3{font-size:var(--t4)}.info p{margin-top:14px}.info ul{margin-top:14px;display:grid;gap:8px}.info li{padding-left:20px;position:relative}.info li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;background:var(--pink)}
+.small{font-size:var(--t0);color:var(--soft)}
+@media(max-width:899px){.proj .shot,.proj .info,.proj.flip .shot,.proj.flip .info{grid-column:1/-1;order:0}}
+</style>
+<section id="projects"><div class="wrap">
+ <h2 data-r>Projects</h2>
+ <article class="grid proj" data-g>
+  <a class="shot" href="https://github.com/Shyamgit11/FINVEST" aria-label="FINVEST AI on GitHub"><span><img src="img/finvest.webp" alt="FINVEST AI overview page with portfolio value, returns, risk figures and holdings" width="1400" height="875"></span></a>
+  <div class="info"><h3>FINVEST AI</h3><p>A portfolio and company research platform running on a simulated market.</p>
+   <ul><li>Risk analytics: VaR, CVaR, Sharpe and beta, with a statistical backtest of the VaR model</li><li>Document Q&amp;A, with a checker that matches each figure in an AI answer to its cited source</li><li>190+ automated tests run in CI</li></ul>
+   <p class="small">React, TypeScript, FastAPI, PostgreSQL, pgvector, Claude API. December 2026. Built with AI-assisted development.</p>
+   <a class="lnk" href="https://github.com/Shyamgit11/FINVEST">FINVEST on GitHub</a></div>
+ </article>
+ <article class="grid proj flip" data-g>
+  <a class="shot" href="https://github.com/Shyamgit11/finpilotfintech" aria-label="FinPilot on GitHub"><span><img src="img/finpilot.webp" alt="FinPilot dashboard with net worth, monthly income and expenses in rupees" width="1400" height="875" loading="lazy"></span></a>
+  <div class="info"><h3>FinPilot</h3><p>A personal finance dashboard for Indian households.</p>
+   <ul><li>Expenses, portfolio and net worth in one place</li><li>SIP calculator and an investment plan simulator</li><li>Unit, database and browser tests</li></ul>
+   <p class="small">React, Tailwind, Supabase, Recharts. December 2026. Built with AI-assisted development.</p>
+   <a class="lnk" href="https://github.com/Shyamgit11/finpilotfintech">FinPilot on GitHub</a></div>
+ </article>
+ <article class="grid proj" data-g>
+  <a class="shot" href="https://github.com/Shyamgit11/Sentiment-Analysis" aria-label="Sentiment Analysis on GitHub"><span><img src="img/sentiment.webp" alt="Sentiment analyser showing a review labelled positive and the words that moved the result" width="1360" height="850" loading="lazy"></span></a>
+  <div class="info"><h3>Sentiment Analysis</h3><p>A deep learning classifier that labels film, TV and music feedback as positive, neutral or negative.</p>
+   <ul><li>Compares Simple RNN, LSTM and Bidirectional LSTM models with a TF-IDF baseline</li><li>Trained on 89,000 labelled texts, tested on 14,494 held-out ones</li><li>Data-leakage checks, word-level explanations and 49 automated tests</li></ul>
+   <p class="small">TensorFlow/Keras, NLP, Streamlit. December 2026. Built with AI-assisted development.</p>
+   <a class="lnk" href="https://github.com/Shyamgit11/Sentiment-Analysis">Sentiment Analysis on GitHub</a></div>
+ </article>
+ <style>
+ .more{margin-top:clamp(72px,9vw,128px);row-gap:40px}.more>div{grid-column:span 3;border-top:3px solid var(--ink);padding-top:16px}.more>div:first-child{grid-column:span 6}.more p{margin-top:10px}
+ @media(max-width:899px){.more>div,.more>div:first-child{grid-column:1/-1}}
+ </style>
+ <div class="grid more" data-g>
+  <div><h3>GameStreet</h3><p>Started in Class 7 and grew into a five-year venture covering programming, level design, testing, publishing and monetisation. Five titles listed on itch.io for Android and Windows; the completed game generated revenue.</p><p class="small">Unity, game design. January 2020 to August 2025.</p><a class="lnk" href="https://gamestreetinc.itch.io/">Play on itch.io</a></div>
+  <div><h3>FinBridge</h3><p>Led a small team developing a “phygital” financial literacy initiative for young people in India’s Tier 2 and Tier 3 cities.</p><p class="small">September 2025</p></div>
+  <div><h3>The Jugaad</h3><p>A prototype platform, built with one collaborator, for sharing practical solutions to everyday problems across India.</p><p class="small">April to June 2025</p></div>
+ </div>
+</div></section>
+
+<style>
+.rep{border-top:3px solid var(--ink);padding-top:22px;margin-top:clamp(48px,6vw,80px);row-gap:18px}.rep .a{grid-column:1/6}.rep .b{grid-column:6/-1;display:grid;gap:12px}.rep .a p{margin-top:12px}
+#book{background:var(--band);color:#fff;overflow:hidden}#book .grid{align-items:center;row-gap:32px}
+#book .n{grid-column:1/8;font-size:clamp(3.6rem,10.4vw,9.6rem);line-height:.8;letter-spacing:-.05em;font-weight:800;transform:translateX(var(--x,0))}#book .n small{display:block;font-size:var(--t3);letter-spacing:-.01em;line-height:1.2;margin-top:24px}
+#book .t{grid-column:8/-1}#book h2{font-size:var(--t4)}#book p{margin:16px 0 24px}
+#book .btn{background:#fff;color:#1c161d;border-color:#fff}#book .btn:hover{box-shadow:6px 6px 0 #1c161d}#book :focus-visible{outline-color:#fff}
+@media(max-width:899px){.rep .a,.rep .b,#book .n,#book .t{grid-column:1/-1}}
+</style>
+<section id="research"><div class="wrap">
+ <h2 data-r>Research</h2>
+ <article class="grid rep" data-g><div class="a"><h3>India’s banking and financial services sector</h3><p class="soft">Independent equity research, 29 pages. August to September 2026.</p><a class="lnk" href="https://lnkd.in/p/dXtw83y4">Open the banking report</a></div>
+  <div class="b"><p class="lead">An institutional-style analysis, benchmarked against RBI’s Trend &amp; Progress reports and FY25 annual filings.</p>
+  <p>Compared HDFC Bank, ICICI Bank and SBI using financial statement analysis and P/B valuation, with a Gordon Growth model to test market pricing against fundamentals.</p>
+  <p>Built TAM/SAM/SOM sizing, Porter’s Five Forces and PESTLE frameworks covering the credit cycle, RBI risk-weight policy and UPI-driven payments disruption.</p>
+  <p>Ran bull, base and bear scenarios with triggers for credit growth, NIM and GNPA, and tested the main thesis against defined falsification thresholds. Sourced and graded 20+ references from RBI, NPCI, annual reports and ICRA/CRISIL.</p></div></article>
+ <article class="grid rep" data-g><div class="a"><h3>India technology sector analysis, FY19 to FY30E</h3><p class="soft">Independent industry research with DCF. August 2026.</p><a class="lnk" href="https://lnkd.in/p/dnueaRUG">Open the technology report</a></div>
+  <div class="b"><p class="lead">More than 40 hours on seven companies: TCS, Infosys, HCLTech, Wipro, Tech Mahindra, LTIMindtree and Persistent Systems.</p>
+  <p>Covers market structure, margins, ROE/ROCE, FCF conversion and valuation, with an illustrative Infosys DCF sensitivity.</p>
+  <p>Examines AI automation and GCC competition as risks to the traditional delivery model, with bull, base and bear cases.</p></div></article>
+</div></section>
+
+<section id="book"><div class="wrap grid" data-g>
+ <p class="n disp">37,000<small>words, researched and self-published</small></p>
+ <div class="t"><h2>The Rules Are Being Rewritten</h2><p>My nonfiction book on AI, careers, personal finance and entrepreneurship for young Indians. Written July to September 2026, in ebook and paperback.</p><a class="btn" href="https://www.amazon.in/dp/B0HJFLPRBQ">View on Amazon</a></div>
+</div></section>
+
+<style>
+.years{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;position:sticky;top:60px;background:var(--bg);z-index:2;font-weight:600}.years span{border-left:2px solid var(--line);padding:10px 0 10px 10px}
+.role{position:relative;padding-block:30px 34px;row-gap:12px}
+.role::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+.role i{position:absolute;top:-3px;height:7px;left:calc(var(--a)/36*100%);width:calc((var(--b) - var(--a))/36*100%);background:var(--ink);transform:scaleX(var(--p,1));transform-origin:0 50%;transition:height .25s var(--out),top .25s var(--out)}
+.role.now i{background:var(--pink)}.role:hover i{height:13px;top:-6px}
+.role .d{grid-column:1/4}.role .h{grid-column:4/8}.role .x{grid-column:8/-1;display:grid;gap:8px}.role h3{font-size:var(--t2)}.role .h p{margin-top:6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:20px}.key span::before{content:"";display:inline-block;width:26px;height:7px;background:var(--ink);margin-right:10px;vertical-align:middle}.key .n::before{background:var(--pink)}
+.sub{margin-top:clamp(56px,7vw,96px)}
+@media(max-width:899px){.role .d,.role .h,.role .x{grid-column:1/-1}}
+</style>
+<section id="experience"><div class="wrap">
+ <h2 data-r>Experience and leadership</h2>
+ <p class="key soft" data-r><span class="n">Current role</span><span>Finished</span></p>
+ <div class="years"><span>2024</span><span>2025</span><span>2026</span></div>
+ <article class="grid role now" style="--a:35;--b:36"><i></i><p class="d soft">December 2026 to present</p><div class="h"><h3>President, Artificial Intelligence &amp; Data Science Club</h3><p>Liverpool Guild of Students</p></div><div class="x"><p>Lead the club’s strategy and operations, coordinating student teams and working with faculty, industry professionals and outside organisations.</p><p>Organise workshops, expert sessions and hackathons on AI, machine learning, data science and generative AI.</p></div></article>
+ <article class="grid role now" style="--a:34;--b:36"><i></i><p class="d soft">November 2026 to present</p><div class="h"><h3>Content Creation &amp; Video Editing Intern</h3><p>University of Liverpool, remote</p></div><div class="x"><p>Create and edit content for the university’s social media, covering campaigns, campus news and student achievements.</p></div></article>
+ <article class="grid role now" style="--a:33;--b:36"><i></i><p class="d soft">October 2026 to present</p><div class="h"><h3>Placement Coordinator, Careers &amp; Employability</h3><p>University of Liverpool Bengaluru</p></div><div class="x"><p>Research employers and reach out to industry professionals to open placement and collaboration opportunities.</p><p>Help students understand the skills and experience employers expect.</p></div></article>
+ <article class="grid role now" style="--a:22;--b:36"><i></i><p class="d soft">November 2025 to present</p><div class="h"><h3>Co-Founder &amp; Chief Technology Officer</h3><p>ProtoNest, India</p></div><div class="x"><p>Co-built a nationwide community of student innovators, technology learners and creators across robotics, AI, machine learning and other emerging technologies.</p><p>Curated competitions, hackathons and research programmes, and launched peer-learning circles, innovation clubs and collaborative project groups.</p><p>Introduced project-based learning modules and mentorship pathways. Co-leading development of a digital hub connecting learners, mentors, competitions and opportunities.</p></div></article>
+ <article class="grid role now" style="--a:29;--b:36"><i></i><p class="d soft">June 2026 to present</p><div class="h"><h3>Campus Ambassador</h3><p>E-Cell, IIT Bombay, remote</p></div><div class="x"><p>Run campaigns and events on campus, coordinate with the national team, and build partnerships with student communities.</p></div></article>
+ <article class="grid role"><p class="d soft"></p><div class="h"><h3>Campus Ambassador</h3><p>IIT Kanpur</p></div><div class="x"><p>Promote IIT Kanpur’s programmes and events among student communities.</p></div></article>
+ <article class="grid role" style="--a:28;--b:33"><i></i><p class="d soft">May to September 2026</p><div class="h"><h3>Technical &amp; Outreach, Bengaluru Fork</h3><p>Bits&amp;Bytes, Bengaluru</p></div><div class="x"><p>Supported technical initiatives and community outreach for the Bengaluru chapter, including its web presence.</p></div></article>
+ <article class="grid role" style="--a:6;--b:19"><i></i><p class="d soft">July 2024 to July 2025</p><div class="h"><h3>Student Alumni In-Charge</h3><p>City Montessori School, Lucknow</p></div><div class="x"><p>Helped maintain the school’s alumni network of 60,000 and its databases, and organised alumni meets and events.</p><p>Represented the alumni community at Career Day, and received a medal from the Principal on completing the role.</p></div></article>
+ <article class="grid role" style="--a:5;--b:16"><i></i><p class="d soft">June 2024 to April 2025</p><div class="h"><h3>Founder &amp; President, Entrepreneurship Club</h3><p>City Montessori School, Lucknow</p></div><div class="x"><p>Founded a school platform for innovation, startup ideation and financial literacy, running workshops and pitch sessions.</p></div></article>
+ <article class="grid role" style="--a:3;--b:4"><i></i><p class="d soft">April 2024</p><div class="h"><h3>Real Madrid Foundation Training Camp</h3><p>Spain</p></div><div class="x"><p>Selected to represent India. Captained India’s Sub-Junior boys’ team and earned three medals.</p></div></article>
+ <article class="grid role" style="--a:0;--b:12"><i></i><p class="d soft">January to December 2024</p><div class="h"><h3>Volunteer</h3><p>Helping Hand Welfare Society, Lucknow</p></div><div class="x"><p>Helped with education drives, hygiene campaigns, skill workshops for women and youth, and donation relief work.</p></div></article>
+ <article class="grid role"><p class="d soft">2025</p><div class="h"><h3>Positive Psychology Facilitator</h3><p>I Support Foundation Autism Specialized School, Lucknow</p></div><div class="x"><p>Proposed and ran a session on happiness, confidence and kindness, with age-appropriate activities.</p></div></article>
+</div></section>
+
+<style>
+#awards{background:var(--field)}
+.top{grid-column:1/7;background:var(--b2);color:#fff;padding:clamp(24px,3.4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:48px}.top h3{font-size:var(--t4)}
+.aw{margin-top:48px;row-gap:24px}.aw ul{grid-column:7/-1}.aw li{padding:18px 0;border-top:1px solid var(--line);transition:padding .35s var(--out),color .2s}.aw li:first-child{border-top:3px solid var(--ink)}.aw li:hover{padding-left:14px}.aw li:hover strong{color:var(--pink)}.aw strong{display:block;font-size:var(--t2);line-height:1.3;transition:color .2s}
+.sk{margin-top:48px;row-gap:36px}.sk>div{grid-column:span 4;border-top:1px solid var(--line);padding-top:16px}.sk h3{font-size:var(--t2);margin-bottom:14px}.sk .w{grid-column:span 8}
+.sk ul{display:flex;flex-wrap:wrap;gap:8px}.sk li{padding:7px 12px;background:var(--field);transition:background .15s,color .15s,transform .25s var(--out)}.sk li:hover{background:var(--band);color:#fff;transform:translateY(-3px)}
+@media(max-width:899px){.top,.aw ul,.sk>div,.sk .w{grid-column:1/-1}}
+</style>
+<section id="awards"><div class="wrap">
+ <h2 data-r>Awards and recognition</h2>
+ <div class="grid aw" data-g>
+  <div class="top"><h3>Honoured by the Mayor of Lucknow</h3><p class="lead">For excellence across academics, leadership, innovation and entrepreneurship. Office of the Mayor, Government of Uttar Pradesh, July 2026.</p></div>
+  <ul>
+   <li><strong>Winner, Bull &amp; Bear Trading Challenge</strong>First in a simulated equities and F&amp;O competition, judged by Study with Sudhir</li>
+   <li><strong>Winner, TechVista 2024</strong>Inter-school technology competition, Seth M.R. Jaipuria School</li>
+   <li><strong>1st place, Business Startup Competition</strong>Actholn, CMS Gomti Nagar II</li>
+   <li><strong>Semi-finalist, India Commerce Case Competition 2025</strong>University of Melbourne, as part of a team</li>
+   <li><strong>3rd place, Tech &amp; Innovation Challenge</strong>Abhyuthanam Fest</li>
+   <li><strong>International AI competition</strong>Represented South Korea at the event hosted by City Montessori School</li>
+   <li><strong>Sports Prodigy Award</strong>City Montessori School, for football, leadership and discipline</li>
+  </ul>
+ </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+ <h2 data-r>Skills</h2>
+ <div class="grid sk" data-g>
+  <div><h3>Programming</h3><ul><li>Python<li>Java<li>C++<li>C#<li>JavaScript<li>TypeScript<li>SQL</ul></div>
+  <div><h3>Web</h3><ul><li>React<li>Node.js<li>Express<li>MongoDB<li>FastAPI<li>Supabase<li>Tailwind<li>HTML/CSS</ul></div>
+  <div><h3>AI and data</h3><ul><li>Machine learning<li>Data analysis<li>LLM integration<li>RAG<li>PostgreSQL<li>pgvector</ul></div>
+  <div class="w"><h3>Finance and research</h3><ul><li>Equity research<li>Financial statement analysis<li>DCF<li>P/B valuation<li>Gordon Growth<li>TAM/SAM/SOM<li>Porter’s Five Forces<li>PESTLE<li>Scenario analysis<li>Portfolio risk: VaR, CVaR, Sharpe</ul></div>
+  <div><h3>Game development</h3><ul><li>Unity<li>Game design<li>itch.io publishing</ul></div>
+  <div><h3>Tools</h3><ul><li>Git<li>GitHub<li>GitHub Actions<li>Docker<li>PowerPoint<li>Video editing</ul></div>
+  <div class="w"><h3>Business and leadership</h3><ul><li>Product strategy<li>Business development<li>Public speaking<li>Community building<li>Social media</ul></div>
+ </div>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--band);color:#fff;padding-block:clamp(72px,10vw,144px) 40px}footer h2{grid-column:1/-1;font-size:var(--t6);font-weight:800;line-height:.95}
+footer .m{grid-column:1/8;margin-top:36px}footer .l{grid-column:8/-1;margin-top:36px}footer .m p{font-size:var(--t3);font-weight:600;margin-bottom:20px;overflow-wrap:anywhere}
+footer .btn{background:#fff;color:#1c161d;border-color:#fff;min-width:150px;justify-content:center}footer .btn:hover{box-shadow:6px 6px 0 #1c161d}footer :focus-visible{outline-color:#fff}
+footer .l a{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid #ffffff80;text-decoration:none;font-size:var(--t2);font-weight:600;transition:padding .35s var(--out)}footer .l a:hover{padding-left:14px}
+footer .end{grid-column:1/-1;margin-top:72px}
+@media(max-width:899px){footer .m,footer .l{grid-column:1/-1}}
+</style>
+<footer id="contact"><div class="wrap grid" data-g>
+ <h2>Let’s build something</h2>
+ <div class="m"><p><a href="mailto:shyamawasthi111@gmail.com">shyamawasthi111@gmail.com</a></p><button class="btn" id="copy" type="button" aria-live="polite">Copy email</button></div>
+ <div class="l"><a href="https://www.linkedin.com/in/shyam-awasthi-872181227/">LinkedIn</a><a href="https://github.com/Shyamgit11">GitHub</a><a href="https://www.amazon.in/dp/B0HJFLPRBQ">Book on Amazon</a><a href="https://gamestreetinc.itch.io/">Games on itch.io</a></div>
+ <p class="end">Shyam Awasthi, Lucknow and Bengaluru, India</p>
+</div></footer>
+
+<script src="site.js"></script>
+</body>
+</html>
