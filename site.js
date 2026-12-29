@@ -206,6 +206,11 @@ if(gl){
     new IntersectionObserver(([e])=>{seen=e.isIntersecting;wake()}).observe(hero);document.addEventListener('visibilitychange',wake)}
 }
 
+// No WebGL2 in this browser: show a still of each arrangement instead
+if(!gl){cv.remove();const dark=()=>getComputedStyle(document.documentElement).getPropertyValue('color-scheme').trim()==='dark'||!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches;
+  const st=[1,2,3].map(i=>{const im=new Image(780,660);im.className='still';im.alt='';im.src=`img/scene-${i}-${dark()?'dark':'light'}.webp`;$('.stage').prepend(im);return im});
+  draw=()=>st.forEach((im,i)=>im.style.opacity=clamp(1-(Math.abs(m-i)-.2)/.5))}
+
 /* ---------- Scroll-linked motion ---------- */
 const bar=$('#bar'),rows=$$('.role').filter(r=>$('i',r)),imgs=$$('.shot'),num=$('#book .n');
 let queued=false;
@@ -214,7 +219,7 @@ const scroll=()=>{queued=false;const vh=innerHeight,doc=document.documentElement
   m=clamp((p-.1)/.3)+clamp((p-.55)/.3);
   panes.forEach((x,i)=>{const d=m-i,o=clamp(1-(Math.abs(d)-.12)/.26);x.style.opacity=o;x.style.visibility=o?'visible':'hidden';x.style.transform=calm?'':`translateY(${-d*70}px)`});
   dots.forEach((d,i)=>d.style.transform=`scaleX(${clamp(i?(m-i+1):1)})`);
-  if(calm)return draw();
+  if(calm||!gl)draw();if(calm)return;
   rows.forEach(r=>r.style.setProperty('--p',ease((vh*.95-r.getBoundingClientRect().top)/(vh*.4))));
   imgs.forEach(s=>{const b=s.getBoundingClientRect();s.style.setProperty('--y',-clamp((vh-b.top)/(vh+b.height))*10.7+'%')});
   const b=num.getBoundingClientRect();num.style.setProperty('--x',(1-clamp((vh-b.top)/(vh*.6)))*Math.min(160,innerWidth*.12)+'px')};
